@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "exported_at": "2026-02-18T10:00:00",
+  "source_profile": "work",
+  "apps": {
+    "chrome": {
+      "name": "Google Chrome",
+      "bundle_id": "com.google.Chrome",
+      "cask_name": "google-chrome",
+      "aliases": ["gc", "browser"],
+      "tags": ["browser", "work"],
+      "description": "Google Chrome browser"
+    },
+    "slack": {
+      "name": "Slack",
+      "bundle_id": "com.tinyspeck.slackmacgap",
+      "cask_name": "slack",
+      "aliases": [],
+      "tags": ["communication"],
+      "description": ""
+    }
+  },
+  "groups": {
+    "work": {
+      "description": "Work mode",
+      "apps": ["chrome", "slack"]
+    }
+  }
+}

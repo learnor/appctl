@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "apps": {
+    "chrome": {
+      "name": "Google Chrome",
+      "bundle_id": "com.google.Chrome",
+      "process_name": "Google Chrome",
+      "path": "/Applications/Google Chrome.app",
+      "quit_method": "applescript",
+      "cask_name": "google-chrome",
+      "launch_args": [],
+      "aliases": ["gc", "browser"],
+      "tags": ["browser", "work"],
+      "description": "Google Chrome browser"
+    },
+    "slack": {
+      "name": "Slack",
+      "bundle_id": "com.tinyspeck.slackmacgap",
+      "process_name": "Slack",
+      "path": "/Applications/Slack.app",
+      "quit_method": "applescript",
+      "cask_name": "slack",
+      "launch_args": [],
+      "aliases": [],
+      "tags": ["communication"],
+      "description": ""
+    },
+    "cursor": {
+      "name": "Cursor",
+      "bundle_id": "com.todesktop.230313mzl4w4u92",
+      "process_name": "Cursor",
+      "path": "/Applications/Cursor.app",
+      "quit_method": "applescript",
+      "cask_name": "cursor",
+      "launch_args": [],
+      "aliases": [],
+      "tags": ["editor", "work"],
+      "description": ""
+    }
+  },
+  "groups": {
+    "work": {
+      "description": "Work mode",
+      "apps": ["chrome", "slack", "cursor"],
+      "parallel": false,
+      "launch_order": ["cursor", "chrome", "slack"],
+      "quit_order": ["slack", "chrome", "cursor"],
+      "launch_delay": 0.0
+    },
+    "browsers": {
+      "description": "All browsers",
+      "apps": ["chrome"],
+      "parallel": true,
+      "launch_order": [],
+      "quit_order": [],
+      "launch_delay": 0
+    }
+  },
+  "schedules": [
+    {
+      "id": "work-start",
+      "action": "start",
+      "target_type": "group",
+      "target": "work",
+      "trigger": { "type": "calendar", "weekdays": [1,2,3,4,5], "hour": 9, "minute": 0 },
+      "enabled": true
+    }
+  ],
+  "autostart": {
+    "enabled_groups": []
+  },
+  "scenes": {
+    "work": {
+      "start_groups": ["work"],
+      "stop_groups": [],
+      "stop_ungrouped": false
+    }
+  },
+  "rules": [
+    {
+      "id": "office-wifi",
+      "description": "Switch to work scene on office Wi-Fi",
+      "trigger": { "type": "wifi", "ssid": "OfficeWiFi" },
+      "action": { "type": "scene", "target": "work" },
+      "enabled": true
+    }
+  ]
+}
