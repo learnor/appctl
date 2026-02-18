@@ -2,9 +2,7 @@ class Appctl < Formula
   desc "Batch manage macOS applications from the command line"
   homepage "https://github.com/learnor/appctl"
   url "https://github.com/learnor/appctl/archive/refs/tags/v0.1.0.tar.gz"
-  # Update sha256 after publishing the GitHub Release:
-  #   brew fetch --build-from-source Formula/appctl.rb
-  sha256 "PLACEHOLDER_SHA256_UPDATE_AFTER_RELEASE"
+  sha256 "e9340f241bad04dcf6ac04a4294fb5b11d198e6aacf34a01392cb6c89998563e"
   license "MIT"
 
   def install
